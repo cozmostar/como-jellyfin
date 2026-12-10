@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>0.7.1.0</Version>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Jellyfin.Controller" Version="12.1.0" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <AssemblyMetadata Include="ComoUrl" Value="$(ComoUrl)" />
+    <AssemblyMetadata Include="ComoPublicKey" Value="$(ComoPublicKey)" />
+    <AssemblyMetadata Include="ComoDevelopment" Value="$(ComoDevelopment)" />
+    <Compile Remove="Checks/**" />
+    <!-- Historischer 0.3-Prozessor bleibt nur für Kompatibilitätsprüfungen erhalten. -->
+    <Compile Remove="Requests.cs" />
+    <EmbeddedResource Include="Web/*" />
+  </ItemGroup>
+</Project>

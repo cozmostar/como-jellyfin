@@ -1,0 +1,59 @@
+<div id="comoPage" data-role="page" class="page type-interior pluginConfigurationPage" data-require="emby-button,emby-select,emby-input" data-controller="__plugin/como.js">
+  <div data-role="content"><div class="content-primary">
+    <h1>COMO · Jellyfin verbinden</h1>
+    <p>Deine Mediathek und Wiedergaben direkt und privat in COMO. Keine Trakt-Verbindung erforderlich.</p>
+    <label for="comoUser">Jellyfin-Nutzer</label>
+    <select is="emby-select" id="comoUser"></select>
+    <fieldset id="comoLibraries"><legend>Bibliotheken</legend></fieldset>
+    <button is="emby-button" type="button" id="comoPair" class="raised button-submit">Mit COMO verbinden</button>
+    <p id="comoStatus" role="status" aria-live="polite"></p>
+    <div id="comoApproval" hidden>
+      <p>Diesen Code in COMO unter Einstellungen → Jellyfin eingeben und die Auswahl bestätigen:</p>
+      <strong id="comoCode" style="font-size:2em;letter-spacing:.1em"></strong>
+      <p><a id="comoLink">COMO auf diesem Gerät öffnen</a></p>
+      <p>Der Code ist zehn Minuten gültig. Zugangsschlüssel werden automatisch gespeichert.</p>
+    </div>
+    <div id="comoConnectionActions" hidden>
+      <button is="emby-button" type="button" id="comoReconnect" class="raised">Erneut verbinden</button>
+      <button is="emby-button" type="button" id="comoDisconnect" class="raised">Verbindung trennen</button>
+    </div>
+    <form id="comoAddress" hidden>
+      <h2>Adresse für COMO</h2>
+      <p>Unter dieser Adresse öffnen COMO-Web und die COMO-App deine Titel in Jellyfin. Vorgeschlagen ist die Adresse, mit der du diese Seite gerade geöffnet hast. Für unterwegs eine öffentlich erreichbare Adresse eintragen.</p>
+      <input is="emby-input" type="url" id="comoServerUrl" placeholder="http://192.168.178.10:8096" style="width:100%">
+      <button is="emby-button" type="submit" class="raised button-submit">Adresse speichern</button>
+      <p id="comoAddressStatus" role="status" aria-live="polite"></p>
+    </form>
+    <form id="comoOptions" hidden>
+      <h2>Synchronisierung</h2>
+      <fieldset id="comoExclusions"><legend>Bibliotheken ausschließen</legend></fieldset>
+      <p>Nur bereits in COMO bestätigte Bibliotheken. Weitere Bibliotheken oder einen anderen Nutzer über eine neue Kopplung freigeben.</p>
+      <h3>COMO → Jellyfin</h3>
+      <p>Manuelle COMO-Korrekturen übernehmen. Laufende Wiedergaben bleiben unverändert.</p>
+      <p><label><input type="checkbox" name="skipWatchedImport"> Gesehen-Status nicht aus COMO übernehmen</label></p>
+      <p><label><input type="checkbox" name="skipUnwatchedImport"> Ungesehen-Status nicht aus COMO übernehmen</label></p>
+      <p><label><input type="checkbox" name="skipProgressImport"> Wiedergabefortschritt nicht aus COMO übernehmen</label></p>
+      <p>Fortschritt stammt aus einer anderen eigenen verbundenen Mediathek und wird nur übernommen, wenn er neuer ist.</p>
+      <h3>Jellyfin → COMO · Sofortabgleich</h3>
+      <p><label><input type="checkbox" name="scrobble"> Aktuelle Wiedergabe, Pause und echte Wiedergabeabschlüsse übertragen (Live-Anzeige nur für dich, Ablauf nach 90 Sekunden)</label></p>
+      <p><label><input type="checkbox" name="instantWatched"> Gesehen-Status sofort übertragen</label></p>
+      <p><label><input type="checkbox" name="instantUnwatched"> Ungesehen-Status sofort übertragen</label></p>
+      <p>Übertragung innerhalb weniger Sekunden. Manuelle Häkchen erzeugen keine neuen Wiedergaben im Verlauf.</p>
+      <h3>Jellyfin → COMO · Hintergrundabgleich</h3>
+      <p><label><input type="checkbox" name="scheduledWatched"> Gesehen-Status regelmäßig abgleichen</label></p>
+      <p><label><input type="checkbox" name="scheduledUnwatched"> Ungesehen-Status regelmäßig abgleichen</label></p>
+      <p>Vollständiger Abgleich beim Start, nach dem Speichern und alle 15 Minuten.</p>
+      <h3>Bibliotheksbestand</h3>
+      <p><label><input type="checkbox" name="syncCollection"> Jellyfin-Bibliothek mit COMO abgleichen</label></p>
+      <p><label><input type="checkbox" name="keepRemoved"> Entfernte Medien in COMO behalten</label></p>
+      <p>Behaltene Medien werden als nicht verfügbar markiert. Ohne Haken entfernt der nächste vollständige Abgleich nur den Bestandsnachweis; der Wiedergabeverlauf bleibt erhalten. Keine Dateien werden gelöscht.</p>
+      <h3>Erweitert</h3>
+      <p><label><input type="checkbox" name="sendTechnicalInfo"> Technische Medieninfos übertragen (Codecs, Auflösung, HDR, 3D)</label></p>
+      <p><label><input type="checkbox" name="debugLogging"> Diagnoseprotokoll aktivieren</label></p>
+      <p>Protokolliert nur Vorgang und Antwortstatus, keine Schlüssel, Dateipfade oder angesehenen Titel.</p>
+      <button is="emby-button" type="submit" id="comoSave" class="raised button-submit">Optionen speichern</button>
+      <p id="comoOptionsStatus" role="status" aria-live="polite"></p>
+    </form>
+    <p>Verbindung trennen: COMO → Einstellungen → Jellyfin → Trennen. Für einen anderen Nutzer anschließend neu verbinden.</p>
+  </div></div>
+</div>
