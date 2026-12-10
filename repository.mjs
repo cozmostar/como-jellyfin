@@ -25,7 +25,7 @@ copyFileSync(zip, join(output, name));
 writeFileSync(join(output, 'manifest.json'), JSON.stringify([{
   guid: meta.guid, name: meta.name, owner: 'COMO', category: 'General',
   overview: 'Private Mediathek und Wiedergaben direkt mit COMO verbinden',
-  description: 'Jellyfin direkt mit COMO koppeln. Getrennte Synchronisierungsoptionen, Bibliotheksausschlüsse und privater Wiedergabeverlauf. Kein Trakt-Konto erforderlich.',
+  description: 'Jellyfin direkt mit COMO koppeln. Getrennte Synchronisierungsoptionen, Bibliotheksausschlüsse und privater Wiedergabeverlauf. Kein Trakt-Konto erforderlich. Quellcode (GPLv3): https://github.com/cozmostar/como-jellyfin',
   versions: [{ version: meta.version, targetAbi: meta.targetAbi, sourceUrl: new URL(name, base).href,
     checksum, timestamp: statSync(zip).mtime.toISOString(), changelog: meta.version === '0.7.1.0'
       ? 'Verbindet COMO mit dem neuen Server. Bestehende Kopplungen und Synchronisierungsoptionen bleiben erhalten.'
